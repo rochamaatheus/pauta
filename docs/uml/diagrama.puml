@@ -1,0 +1,160 @@
+@startuml
+' Rascunho de 29/11. A versão final é conferida contra o código.
+' Gerar imagem: plantuml -tsvg docs/uml/diagrama.puml
+!pragma layout smetana
+title Pauta - Diagrama de classes
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Entidade {
+  - id : int
+  + getId() : int
+  + definirId(id : int) : void
+}
+
+class Cliente {
+  - nome : String
+  - documento : String
+  - email : String
+  - telefone : String
+  + atualizar(nome : String, email : String, telefone : String) : void
+}
+
+class Contrato {
+  - inicio : LocalDate
+  - fim : LocalDate
+  - diaVencimento : int
+  - status : StatusContrato
+  + adicionarServico(servico : Servico) : void
+  + removerServico(indice : int) : void
+  + calcularValor(competencia : YearMonth) : BigDecimal
+  + vigenteEm(competencia : YearMonth) : boolean
+  + encerrar(data : LocalDate) : void
+}
+
+abstract class Servico {
+  - descricao : String
+  - inicioCobranca : YearMonth
+  + calcularValor(competencia : YearMonth) : BigDecimal
+  # {abstract} calcular(competencia : YearMonth) : BigDecimal
+  + {abstract} getTipo() : TipoServico
+}
+
+class TrafegoPago {
+  - verbaMensal : BigDecimal
+  - percentual : BigDecimal
+  - taxaMinima : BigDecimal
+  # calcular(competencia : YearMonth) : BigDecimal
+}
+
+class SocialMedia {
+  - postsPorMes : int
+  - valorPorPost : BigDecimal
+  # calcular(competencia : YearMonth) : BigDecimal
+}
+
+class Site {
+  - valorTotal : BigDecimal
+  - parcelas : int
+  # calcular(competencia : YearMonth) : BigDecimal
+}
+
+class Fatura {
+  - competencia : YearMonth
+  - vencimento : LocalDate
+  - pagamento : LocalDate
+  - valorPago : BigDecimal
+  + getValor() : BigDecimal
+  + valorAtualizado(data : LocalDate) : BigDecimal
+  + situacao(hoje : LocalDate) : SituacaoFatura
+  + registrarPagamento(data : LocalDate) : void
+}
+
+class ItemFatura <<record>> {
+  - descricao : String
+  - valor : BigDecimal
+}
+
+class Inadimplencia {
+  + getTotal(data : LocalDate) : BigDecimal
+}
+
+enum StatusContrato {
+  ATIVO
+  ENCERRADO
+}
+enum TipoServico {
+  TRAFEGO_PAGO
+  SOCIAL_MEDIA
+  SITE
+}
+enum SituacaoFatura {
+  ABERTA
+  ATRASADA
+  PAGA
+}
+
+interface "Repositorio<T>" as Repositorio {
+  + salvar(item : T) : T
+  + buscarPorId(id : int) : Optional<T>
+  + listar() : List<T>
+  + remover(id : int) : void
+}
+abstract class "RepositorioCsv<T>" as RepositorioCsv {
+  # {abstract} paraCampos(item : T) : List<String>
+  # {abstract} deCampos(campos : List<String>) : T
+}
+class ArquivoCsv {
+  - caminho : Path
+  + ler() : List<List<String>>
+  + escrever(linhas : List<List<String>>) : void
+}
+class ClienteRepositorio
+class ContratoRepositorio
+class FaturaRepositorio
+
+class ClienteService
+class ContratoService
+class FaturamentoService {
+  + gerarFaturas(competencia : YearMonth) : List<Fatura>
+  + registrarPagamento(faturaId : int, data : LocalDate) : Fatura
+}
+class RelatorioService {
+  + inadimplencia(data : LocalDate) : List<Inadimplencia>
+  + receita(competencia : YearMonth) : BigDecimal
+}
+
+Entidade <|-- Cliente
+Entidade <|-- Contrato
+Entidade <|-- Fatura
+Servico <|-- TrafegoPago
+Servico <|-- SocialMedia
+Servico <|-- Site
+
+Contrato "0..*" --> "1" Cliente
+Contrato "1" *-- "1..*" Servico
+Fatura "0..*" --> "1" Contrato
+Fatura "1" *-- "1..*" ItemFatura
+Inadimplencia "0..*" --> "1" Cliente
+Inadimplencia "1" o-- "1..*" Fatura
+
+Contrato --> StatusContrato
+Servico ..> TipoServico
+Fatura ..> SituacaoFatura
+
+Repositorio <|.. RepositorioCsv
+RepositorioCsv <|-- ClienteRepositorio
+RepositorioCsv <|-- ContratoRepositorio
+RepositorioCsv <|-- FaturaRepositorio
+RepositorioCsv *-- ArquivoCsv
+RepositorioCsv ..> Entidade
+
+ClienteService --> ClienteRepositorio
+ClienteService --> ContratoRepositorio
+ContratoService --> ContratoRepositorio
+ContratoService --> ClienteRepositorio
+FaturamentoService --> ContratoRepositorio
+FaturamentoService --> FaturaRepositorio
+RelatorioService --> FaturaRepositorio
+RelatorioService ..> Inadimplencia
+@enduml

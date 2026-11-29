@@ -1,0 +1,20 @@
+# Compilação
+target/
+*.class
+
+# Dados gerados ao usar o sistema (os exemplos ficam em dados-exemplo/)
+/dados/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/
+nbactions.xml
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
