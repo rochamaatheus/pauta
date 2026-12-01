@@ -54,6 +54,14 @@ class ContratoFaturaTest {
     }
 
     @Test
+    void foraDaVigenciaOValorEZero() {
+        contrato.encerrar(LocalDate.of(2026, 3, 15));
+        assertEquals(new BigDecimal("1000.00"), contrato.calcularValor(YearMonth.of(2026, 3)));
+        assertEquals(new BigDecimal("0.00"), contrato.calcularValor(YearMonth.of(2026, 4)));
+        assertEquals(new BigDecimal("0.00"), contrato.calcularValor(YearMonth.of(2025, 12)));
+    }
+
+    @Test
     void faturaVenceNoMesSeguinte() {
         Fatura fatura = Fatura.gerar(contrato, JAN);
         assertEquals(LocalDate.of(2026, 2, 10), fatura.getVencimento());

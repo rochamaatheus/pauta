@@ -79,6 +79,10 @@ public class Contrato extends Entidade {
     // soma o que cada serviço cobra no mês
     public BigDecimal calcularValor(YearMonth competencia) {
         BigDecimal total = Dinheiro.ZERO;
+        // fora da vigência (antes do início ou depois do encerramento) não cobra nada
+        if (!vigenteEm(competencia)) {
+            return total;
+        }
         for (Servico servico : servicos) {
             total = total.add(servico.calcularValor(competencia));
         }
