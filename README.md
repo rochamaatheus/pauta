@@ -6,7 +6,7 @@ pago, social media e sites), contratos e faturamento.
 Trabalho final de Programação Orientada a Objetos I (Univille, 2026-2).
 Equipe: **Matheus Silveira Rocha** e **Felipe Ortiz**.
 
-> **Situação:** ambiente preparado. O código ainda não foi escrito.
+> **Situação:** sistema completo (domínio, arquivos, regras e menus). Falta a página HTML de documentação.
 
 ## Requisitos
 - JDK 21 ou mais recente
@@ -17,7 +17,15 @@ Equipe: **Matheus Silveira Rocha** e **Felipe Ortiz**.
 |---|---|
 | `./mvnw verify` | `mvnw.cmd verify` |
 
-Depois que houver código, o sistema será executado com `java -jar target/pauta.jar`.
+## Executar
+```
+java -jar target/pauta.jar
+```
+Os dados ficam na pasta `dados/`, ao lado de onde o comando foi executado, e são gravados a cada
+alteração. Na primeira execução, se `dados/` ainda não existir, o sistema copia a base fictícia de
+`dados-exemplo/` (4 clientes, 3 contratos e faturas de setembro e outubro de 2026). Para começar do
+zero, rode com outra pasta: `java -jar target/pauta.jar minha-pasta`. Para voltar ao exemplo, apague
+`dados/`.
 
 ## Estrutura
 ```
