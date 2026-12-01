@@ -10,11 +10,11 @@ import br.com.pauta.service.FaturamentoService;
 import br.com.pauta.service.RelatorioService;
 import br.com.pauta.ui.Menu;
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Stream;
 
 // monta as peças e abre o menu
 // ordem importa: contrato precisa dos clientes carregados e fatura precisa dos contratos
@@ -55,9 +55,9 @@ public class Main {
         if (Files.exists(pasta) || !Files.isDirectory(exemplo)) {
             return;
         }
-        try (Stream<Path> arquivos = Files.list(exemplo)) {
+        try (DirectoryStream<Path> arquivos = Files.newDirectoryStream(exemplo, "*.csv")) {
             Files.createDirectories(pasta);
-            for (Path arquivo : arquivos.filter(p -> p.toString().endsWith(".csv")).toList()) {
+            for (Path arquivo : arquivos) {
                 Files.copy(arquivo, pasta.resolve(arquivo.getFileName()));
             }
             System.out.println("Primeira execução: dados de exemplo copiados para " + pasta + ".");

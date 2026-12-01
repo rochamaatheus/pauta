@@ -48,28 +48,24 @@ public class Menu {
             System.out.println("4 Relatórios");
             System.out.println("0 Sair");
             switch (entrada.texto("Opção")) {
-                case "1" -> menuClientes();
-                case "2" -> menuContratos();
-                case "3" -> menuFaturas();
-                case "4" -> menuRelatorios();
-                case "0" -> {
+                case "1":
+                    menuClientes();
+                    break;
+                case "2":
+                    menuContratos();
+                    break;
+                case "3":
+                    menuFaturas();
+                    break;
+                case "4":
+                    menuRelatorios();
+                    break;
+                case "0":
                     System.out.println("Até logo!");
                     return;
-                }
-                default -> System.out.println("Opção inválida.");
+                default:
+                    System.out.println("Opção inválida.");
             }
-        }
-    }
-
-    // executa a ação e mostra o erro sem derrubar o sistema
-    // o Runnable deixa passar o método como parâmetro (ex: this::cadastrarCliente)
-    private void executar(Runnable acao) {
-        try {
-            acao.run();
-        } catch (RegraDeNegocioException e) {
-            System.out.println("Não foi possível: " + e.getMessage());
-        } catch (ArmazenamentoException e) {
-            System.out.println("Erro nos arquivos: " + e.getMessage());
         }
     }
 
@@ -80,16 +76,32 @@ public class Menu {
             System.out.println();
             System.out.println("--- Clientes ---");
             System.out.println("1 Cadastrar  2 Listar  3 Buscar  4 Alterar  5 Remover  0 Voltar");
-            switch (entrada.texto("Opção")) {
-                case "1" -> executar(this::cadastrarCliente);
-                case "2" -> executar(() -> mostrarClientes(clientes.listar()));
-                case "3" -> executar(this::buscarCliente);
-                case "4" -> executar(this::alterarCliente);
-                case "5" -> executar(this::removerCliente);
-                case "0" -> {
-                    return;
+            try {
+                switch (entrada.texto("Opção")) {
+                    case "1":
+                        cadastrarCliente();
+                        break;
+                    case "2":
+                        mostrarClientes(clientes.listar());
+                        break;
+                    case "3":
+                        buscarCliente();
+                        break;
+                    case "4":
+                        alterarCliente();
+                        break;
+                    case "5":
+                        removerCliente();
+                        break;
+                    case "0":
+                        return;
+                    default:
+                        System.out.println("Opção inválida.");
                 }
-                default -> System.out.println("Opção inválida.");
+            } catch (RegraDeNegocioException e) {
+                System.out.println("Não foi possível: " + e.getMessage());
+            } catch (ArmazenamentoException e) {
+                System.out.println("Erro nos arquivos: " + e.getMessage());
             }
         }
     }
@@ -152,17 +164,35 @@ public class Menu {
             System.out.println();
             System.out.println("--- Contratos ---");
             System.out.println("1 Criar  2 Listar  3 Detalhar  4 Adicionar serviço  5 Remover serviço  6 Encerrar  0 Voltar");
-            switch (entrada.texto("Opção")) {
-                case "1" -> executar(this::criarContrato);
-                case "2" -> executar(this::listarContratos);
-                case "3" -> executar(() -> detalharContrato(contratos.buscar(entrada.inteiro("Código do contrato"))));
-                case "4" -> executar(this::adicionarServico);
-                case "5" -> executar(this::removerServico);
-                case "6" -> executar(this::encerrarContrato);
-                case "0" -> {
-                    return;
+            try {
+                switch (entrada.texto("Opção")) {
+                    case "1":
+                        criarContrato();
+                        break;
+                    case "2":
+                        listarContratos();
+                        break;
+                    case "3":
+                        detalharContrato(contratos.buscar(entrada.inteiro("Código do contrato")));
+                        break;
+                    case "4":
+                        adicionarServico();
+                        break;
+                    case "5":
+                        removerServico();
+                        break;
+                    case "6":
+                        encerrarContrato();
+                        break;
+                    case "0":
+                        return;
+                    default:
+                        System.out.println("Opção inválida.");
                 }
-                default -> System.out.println("Opção inválida.");
+            } catch (RegraDeNegocioException e) {
+                System.out.println("Não foi possível: " + e.getMessage());
+            } catch (ArmazenamentoException e) {
+                System.out.println("Erro nos arquivos: " + e.getMessage());
             }
         }
     }
@@ -189,18 +219,20 @@ public class Menu {
         }
         String descricao = entrada.texto("Descrição");
         YearMonth inicio = entrada.mes("Mês de início da cobrança");
-        return switch (tipo) {
-            case "1" -> new TrafegoPago(descricao, inicio,
+        if (tipo.equals("1")) {
+            return new TrafegoPago(descricao, inicio,
                     entrada.dinheiro("Verba mensal de anúncios (R$)"),
                     entrada.dinheiro("Percentual da agência sobre a verba (ex: 15)"),
                     entrada.dinheiro("Taxa mínima (R$)"));
-            case "2" -> new SocialMedia(descricao, inicio,
+        }
+        if (tipo.equals("2")) {
+            return new SocialMedia(descricao, inicio,
                     entrada.inteiro("Posts por mês"),
                     entrada.dinheiro("Valor por post (R$)"));
-            default -> new Site(descricao, inicio,
-                    entrada.dinheiro("Valor total do site (R$)"),
-                    entrada.inteiro("Número de parcelas"));
-        };
+        }
+        return new Site(descricao, inicio,
+                entrada.dinheiro("Valor total do site (R$)"),
+                entrada.inteiro("Número de parcelas"));
     }
 
     private void listarContratos() {
@@ -264,15 +296,29 @@ public class Menu {
             System.out.println();
             System.out.println("--- Faturas ---");
             System.out.println("1 Gerar faturas do mês  2 Listar/filtrar  3 Registrar pagamento  4 Detalhar  0 Voltar");
-            switch (entrada.texto("Opção")) {
-                case "1" -> executar(this::gerarFaturas);
-                case "2" -> executar(this::listarFaturas);
-                case "3" -> executar(this::registrarPagamento);
-                case "4" -> executar(() -> detalharFatura(faturamento.buscar(entrada.inteiro("Código da fatura"))));
-                case "0" -> {
-                    return;
+            try {
+                switch (entrada.texto("Opção")) {
+                    case "1":
+                        gerarFaturas();
+                        break;
+                    case "2":
+                        listarFaturas();
+                        break;
+                    case "3":
+                        registrarPagamento();
+                        break;
+                    case "4":
+                        detalharFatura(faturamento.buscar(entrada.inteiro("Código da fatura")));
+                        break;
+                    case "0":
+                        return;
+                    default:
+                        System.out.println("Opção inválida.");
                 }
-                default -> System.out.println("Opção inválida.");
+            } catch (RegraDeNegocioException e) {
+                System.out.println("Não foi possível: " + e.getMessage());
+            } catch (ArmazenamentoException e) {
+                System.out.println("Erro nos arquivos: " + e.getMessage());
             }
         }
     }
@@ -292,12 +338,15 @@ public class Menu {
         int clienteId = entrada.inteiroOpcional("Código do cliente (vazio = todos)");
         YearMonth mes = entrada.mesOpcional("Mês");
         System.out.println("Situação: 1 Aberta  2 Atrasada  3 Paga  (vazio = todas)");
-        SituacaoFatura situacao = switch (entrada.texto("Opção")) {
-            case "1" -> SituacaoFatura.ABERTA;
-            case "2" -> SituacaoFatura.ATRASADA;
-            case "3" -> SituacaoFatura.PAGA;
-            default -> null;
-        };
+        String opcaoSituacao = entrada.texto("Opção");
+        SituacaoFatura situacao = null;
+        if (opcaoSituacao.equals("1")) {
+            situacao = SituacaoFatura.ABERTA;
+        } else if (opcaoSituacao.equals("2")) {
+            situacao = SituacaoFatura.ATRASADA;
+        } else if (opcaoSituacao.equals("3")) {
+            situacao = SituacaoFatura.PAGA;
+        }
         List<Fatura> lista = faturamento.listar(clienteId, mes, situacao, LocalDate.now());
         if (lista.isEmpty()) {
             System.out.println("Nenhuma fatura encontrada.");
@@ -351,13 +400,23 @@ public class Menu {
             System.out.println();
             System.out.println("--- Relatórios ---");
             System.out.println("1 Inadimplência  2 Receita do mês  0 Voltar");
-            switch (entrada.texto("Opção")) {
-                case "1" -> executar(this::relatorioInadimplencia);
-                case "2" -> executar(this::relatorioReceita);
-                case "0" -> {
-                    return;
+            try {
+                switch (entrada.texto("Opção")) {
+                    case "1":
+                        relatorioInadimplencia();
+                        break;
+                    case "2":
+                        relatorioReceita();
+                        break;
+                    case "0":
+                        return;
+                    default:
+                        System.out.println("Opção inválida.");
                 }
-                default -> System.out.println("Opção inválida.");
+            } catch (RegraDeNegocioException e) {
+                System.out.println("Não foi possível: " + e.getMessage());
+            } catch (ArmazenamentoException e) {
+                System.out.println("Erro nos arquivos: " + e.getMessage());
             }
         }
     }

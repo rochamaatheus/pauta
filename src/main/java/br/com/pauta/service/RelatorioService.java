@@ -32,7 +32,12 @@ public class RelatorioService {
             if (fatura.situacao(data) == SituacaoFatura.ATRASADA) {
                 Cliente cliente = fatura.getContrato().getCliente();
                 clientes.put(cliente.getId(), cliente);
-                atrasadasPorCliente.computeIfAbsent(cliente.getId(), chave -> new ArrayList<>()).add(fatura);
+                List<Fatura> doCliente = atrasadasPorCliente.get(cliente.getId());
+                if (doCliente == null) {
+                    doCliente = new ArrayList<>();
+                    atrasadasPorCliente.put(cliente.getId(), doCliente);
+                }
+                doCliente.add(fatura);
             }
         }
         List<Inadimplencia> resultado = new ArrayList<>();

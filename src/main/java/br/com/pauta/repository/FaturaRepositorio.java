@@ -84,8 +84,13 @@ public class FaturaRepositorio extends RepositorioCsv<Fatura> {
             numeroDaLinha++;
             try {
                 int faturaId = Integer.parseInt(campos.get(0));
-                itensPorFatura.computeIfAbsent(faturaId, chave -> new ArrayList<>())
-                        .add(new ItemFatura(campos.get(1), new BigDecimal(campos.get(2))));
+                ItemFatura item = new ItemFatura(campos.get(1), new BigDecimal(campos.get(2)));
+                List<ItemFatura> daFatura = itensPorFatura.get(faturaId);
+                if (daFatura == null) {
+                    daFatura = new ArrayList<>();
+                    itensPorFatura.put(faturaId, daFatura);
+                }
+                daFatura.add(item);
             } catch (RuntimeException e) {
                 houveErro = true;
                 avisar(arquivoItens.getCaminho().getFileName() + ", linha " + numeroDaLinha
