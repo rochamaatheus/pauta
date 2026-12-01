@@ -67,10 +67,11 @@ class Fatura {
   + getValor() : BigDecimal
   + valorAtualizado(data : LocalDate) : BigDecimal
   + situacao(hoje : LocalDate) : SituacaoFatura
+  + {static} gerar(contrato : Contrato, competencia : YearMonth) : Fatura
   + registrarPagamento(data : LocalDate) : void
 }
 
-class ItemFatura <<record>> {
+class ItemFatura {
   - descricao : String
   - valor : BigDecimal
 }
@@ -96,18 +97,22 @@ enum SituacaoFatura {
 
 interface "Repositorio<T>" as Repositorio {
   + salvar(item : T) : T
-  + buscarPorId(id : int) : Optional<T>
+  + buscarPorId(id : int) : T
   + listar() : List<T>
   + remover(id : int) : void
 }
 abstract class "RepositorioCsv<T>" as RepositorioCsv {
   # {abstract} paraCampos(item : T) : List<String>
   # {abstract} deCampos(campos : List<String>) : T
+  # salvarComplementos(todos : Collection<T>) : void
+  + getAvisos() : List<String>
 }
 class ArquivoCsv {
   - caminho : Path
+  - cabecalho : List<String>
   + ler() : List<List<String>>
   + escrever(linhas : List<List<String>>) : void
+  + guardarCopiaDeSeguranca() : void
 }
 class ClienteRepositorio
 class ContratoRepositorio
