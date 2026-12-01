@@ -201,4 +201,16 @@ Menu --> FaturamentoService
 Menu --> RelatorioService
 Menu *-- Entrada
 Main ..> Menu
+class Dinheiro <<utilitária>> {
+  + {static} ZERO : BigDecimal
+  + {static} arredondar(valor : BigDecimal) : BigDecimal
+}
+class RegraDeNegocioException
+class ArmazenamentoException
+RuntimeException <|-- RegraDeNegocioException
+RuntimeException <|-- ArmazenamentoException
+Servico ..> Dinheiro
+Fatura ..> Dinheiro
+Fatura ..> RegraDeNegocioException
+ArquivoCsv ..> ArmazenamentoException
 @enduml
