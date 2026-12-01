@@ -17,6 +17,7 @@ class Cliente {
   - documento : String
   - email : String
   - telefone : String
+  + {static} normalizarDocumento(documento : String) : String
   + atualizar(nome : String, email : String, telefone : String) : void
 }
 
@@ -114,9 +115,16 @@ class ArquivoCsv {
   + escrever(linhas : List<List<String>>) : void
   + guardarCopiaDeSeguranca() : void
 }
-class ClienteRepositorio
-class ContratoRepositorio
-class FaturaRepositorio
+class ClienteRepositorio {
+  + buscarPorDocumento(documento : String) : Cliente
+  + buscarPorNome(trecho : String) : List<Cliente>
+}
+class ContratoRepositorio {
+  + listarPorCliente(cliente : Cliente) : List<Contrato>
+}
+class FaturaRepositorio {
+  + buscarPorContratoECompetencia(contrato : Contrato, competencia : YearMonth) : Fatura
+}
 
 class ClienteService {
   + cadastrar(nome : String, documento : String, email : String, telefone : String) : Cliente
@@ -156,6 +164,10 @@ class Entrada {
   + dinheiro(pergunta : String) : BigDecimal
   + data(pergunta : String) : LocalDate
   + mes(pergunta : String) : YearMonth
+  + inteiroOpcional(pergunta : String) : int
+  + mesOpcional(pergunta : String) : YearMonth
+  + confirmar(pergunta : String) : boolean
+  + {static} formatar(valor : BigDecimal) : String
 }
 class Main {
   + {static} main(args : String[]) : void
