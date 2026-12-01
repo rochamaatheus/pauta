@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pauta - Gestão de agência de marketing digital</title>
+    <style>
+        :root {
+            --texto: #1f2328;
+            --suave: #59636e;
+            --borda: #d1d9e0;
+            --fundo-tabela: #f6f8fa;
+            --destaque: #0b5cad;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--texto);
+            background: #fff;
+        }
+
+        header {
+            background: #0d1b2a;
+            color: #fff;
+            padding: 48px 24px 40px;
+        }
+
+        header .conteudo,
+        main,
+        footer {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.6rem;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            color: #c9d4e0;
+            font-size: 1.1rem;
+        }
+
+        nav {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+        }
+
+        nav a {
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        main {
+            padding: 8px 24px 40px;
+        }
+
+        section {
+            padding-top: 32px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin: 0 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        h2 small {
+            color: var(--suave);
+            font-weight: normal;
+            font-size: 0.95rem;
+        }
+
+        a {
+            color: var(--destaque);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 16px;
+            font-size: 0.95rem;
+        }
+
+        th,
+        td {
+            text-align: left;
+            vertical-align: top;
+            padding: 8px 12px;
+            border: 1px solid var(--borda);
+        }
+
+        th {
+            background: var(--fundo-tabela);
+        }
+
+        td:first-child {
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        code {
+            font-family: ui-monospace, Consolas, monospace;
+            font-size: 0.9em;
+            background: var(--fundo-tabela);
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        pre {
+            background: var(--fundo-tabela);
+            border: 1px solid var(--borda);
+            border-radius: 6px;
+            padding: 12px 16px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        figure {
+            margin: 8px 0 0;
+        }
+
+        .diagrama {
+            border: 1px solid var(--borda);
+            border-radius: 6px;
+            overflow-x: auto;
+            background: #fff;
+        }
+
+        .diagrama img {
+            display: block;
+            width: 100%;
+            min-width: 1700px;
+            height: auto;
+        }
+
+        figcaption {
+            color: var(--suave);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        footer {
+            padding: 24px;
+            border-top: 1px solid var(--borda);
+            color: var(--suave);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="conteudo">
+        <h1>Pauta</h1>
+        <p>Sistema de terminal em Java para gestão de uma agência de marketing digital</p>
+        <nav aria-label="Seções">
+            <a href="#nome">Nome</a>
+            <a href="#tema">Tema</a>
+            <a href="#problema">Problema</a>
+            <a href="#objetivo">Objetivo</a>
+            <a href="#requisitos">Requisitos funcionais</a>
+            <a href="#uml">Diagrama UML</a>
+            <a href="#executar">Como executar</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <section id="nome">
+        <h2>Nome do projeto</h2>
+        <p><strong>Pauta</strong>: sistema de gestão para agência de marketing digital, em Java, com menu no
+            terminal.</p>
+    </section>
+
+    <section id="tema">
+        <h2>Tema escolhido</h2>
+        <p><strong>Gestão de agência de marketing digital:</strong> clientes, contratos, serviços (tráfego pago,
+            social media e criação de sites) e o faturamento mensal desses serviços.</p>
+    </section>
+
+    <section id="problema">
+        <h2>Descrição do problema</h2>
+        <p>Uma agência pequena controla clientes, serviços contratados e cobranças em planilhas e conversas.
+            Cada serviço é cobrado de um jeito: tráfego pago cobra uma porcentagem da verba de anúncios com um
+            valor mínimo, social media cobra por post publicado e um site é pago em parcelas. O valor do mês é
+            calculado à mão, faturas são esquecidas ou duplicadas e ninguém sabe ao certo quem está em
+            atraso.</p>
+    </section>
+
+    <section id="objetivo">
+        <h2>Objetivo do sistema</h2>
+        <p>Centralizar clientes e contratos num sistema de terminal que calcula o valor de cada serviço, gera as
+            faturas do mês, registra pagamentos (com multa e juros quando atrasados) e mostra inadimplência e
+            receita. Tudo é guardado em arquivos, então os dados continuam disponíveis depois de fechar e abrir
+            o sistema.</p>
+    </section>
+
+    <section id="requisitos">
+        <h2>Requisitos funcionais</h2>
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Requisito</th>
+                <th scope="col">Descrição</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>RF01</td>
+                <td>Manter clientes</td>
+                <td>Cadastrar, listar, buscar por nome ou documento, alterar e remover clientes.</td>
+            </tr>
+            <tr>
+                <td>RF02</td>
+                <td>Criar contrato</td>
+                <td>Vincular um contrato a um cliente, com data de início, dia de vencimento e um ou mais
+                    serviços.</td>
+            </tr>
+            <tr>
+                <td>RF03</td>
+                <td>Gerenciar serviços do contrato</td>
+                <td>Adicionar e remover tráfego pago, social media ou site e ver o valor calculado de cada um.</td>
+            </tr>
+            <tr>
+                <td>RF04</td>
+                <td>Consultar e encerrar contratos</td>
+                <td>Listar, detalhar e encerrar contratos.</td>
+            </tr>
+            <tr>
+                <td>RF05</td>
+                <td>Gerar faturas do mês</td>
+                <td>Criar as faturas de todos os contratos vigentes numa competência (mês), sem duplicar.</td>
+            </tr>
+            <tr>
+                <td>RF06</td>
+                <td>Registrar pagamento</td>
+                <td>Dar baixa na fatura, calculando multa e juros se houver atraso.</td>
+            </tr>
+            <tr>
+                <td>RF07</td>
+                <td>Consultar faturas</td>
+                <td>Filtrar faturas por cliente, competência e situação (aberta, atrasada ou paga).</td>
+            </tr>
+            <tr>
+                <td>RF08</td>
+                <td>Relatórios</td>
+                <td>Inadimplência por cliente e receita (faturado e recebido) por competência.</td>
+            </tr>
+            <tr>
+                <td>RF09</td>
+                <td>Persistir dados</td>
+                <td>Salvar em arquivos CSV a cada alteração e recarregar tudo ao iniciar.</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h3>Principais regras de negócio</h3>
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Regra</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td>RN01</td><td>Documento obrigatório e único, com 11 (CPF) ou 14 (CNPJ) dígitos.</td></tr>
+            <tr><td>RN02</td><td>Cliente com contrato não pode ser removido.</td></tr>
+            <tr><td>RN03</td><td>Contrato tem ao menos um serviço; o último não pode ser removido.</td></tr>
+            <tr><td>RN04</td><td>Tráfego pago: o maior entre verba × percentual e a taxa mínima.</td></tr>
+            <tr><td>RN05</td><td>Social media: posts por mês × valor por post.</td></tr>
+            <tr><td>RN06</td><td>Site: valor total em N parcelas; a última absorve os centavos.</td></tr>
+            <tr><td>RN08</td><td>Uma fatura por contrato por mês, só para contrato vigente e com valor.</td></tr>
+            <tr><td>RN10</td><td>Atraso: multa de 2% mais juros de 1% ao mês, proporcionais aos dias.</td></tr>
+            <tr><td>RN11</td><td>Fatura paga não pode ser paga de novo.</td></tr>
+            </tbody>
+        </table>
+        <p>A lista completa (RN01 a RN12) está na <a href="especificacao.md">especificação</a>.</p>
+    </section>
+
+    <section id="uml">
+        <h2>Diagrama de classes UML</h2>
+        <figure>
+            <div class="diagrama">
+                <a href="uml/diagrama.svg" title="Abrir o diagrama em tamanho real">
+                    <img src="uml/diagrama.svg"
+                         alt="Diagrama de classes do Pauta: a classe abstrata Servico com as filhas TrafegoPago, SocialMedia e Site; Contrato composto por serviços e ligado a um Cliente; Fatura composta por itens; Cliente, Contrato e Fatura herdam de Entidade; repositórios CSV que implementam a interface Repositorio; services usados pelo Menu.">
+                </a>
+            </div>
+            <figcaption>Role a caixa para o lado ou clique no diagrama para abrir em tamanho real. Gerado com PlantUML a partir de
+                <code>docs/uml/diagrama.puml</code>, conferido contra o código.</figcaption>
+        </figure>
+
+        <h3>Conceitos de orientação a objetos aplicados</h3>
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">Conceito</th>
+                <th scope="col">Onde aparece no código</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Classe abstrata</td>
+                <td><code>Servico</code> define <code>calcular()</code> sem corpo; <code>Entidade</code> guarda o
+                    id de tudo que vai para arquivo.</td>
+            </tr>
+            <tr>
+                <td>Herança e sobrescrita</td>
+                <td><code>TrafegoPago</code>, <code>SocialMedia</code> e <code>Site</code> herdam de
+                    <code>Servico</code> e sobrescrevem <code>calcular()</code> com <code>@Override</code>.</td>
+            </tr>
+            <tr>
+                <td>Polimorfismo</td>
+                <td><code>Contrato.calcularValor()</code> percorre uma <code>List&lt;Servico&gt;</code> sem saber
+                    o tipo de cada serviço; cada um calcula do seu jeito.</td>
+            </tr>
+            <tr>
+                <td>Interface</td>
+                <td><code>Repositorio&lt;T&gt;</code> é o contrato de salvar, buscar, listar e remover,
+                    implementado por <code>RepositorioCsv</code>.</td>
+            </tr>
+            <tr>
+                <td>Encapsulamento</td>
+                <td>Atributos <code>private</code>, validação no construtor e listas devolvidas só para leitura
+                    (ex.: <code>Contrato.getServicos()</code>).</td>
+            </tr>
+            <tr>
+                <td>Composição</td>
+                <td><code>Contrato</code> é composto por serviços; <code>Fatura</code> é composta por
+                    <code>ItemFatura</code>.</td>
+            </tr>
+            <tr>
+                <td>Associação e agregação</td>
+                <td><code>Contrato</code> tem um <code>Cliente</code>; <code>Fatura</code> aponta para o
+                    <code>Contrato</code>; <code>Inadimplencia</code> agrupa faturas de um cliente.</td>
+            </tr>
+            <tr>
+                <td>Enum</td>
+                <td><code>TipoServico</code>, <code>StatusContrato</code> e <code>SituacaoFatura</code>.</td>
+            </tr>
+            <tr>
+                <td>Exceções próprias</td>
+                <td><code>RegraDeNegocioException</code> (regra violada) e <code>ArmazenamentoException</code>
+                    (erro nos arquivos).</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="executar">
+        <h2>Como executar</h2>
+        <p>Requer JDK 21 ou mais recente. Na primeira compilação, o Maven Wrapper baixa o Maven sozinho.</p>
+        <pre><code>mvnw.cmd verify            (Windows)
+./mvnw verify              (Linux e macOS)
+java -jar target/pauta.jar</code></pre>
+        <p>Os dados ficam na pasta <code>dados/</code>, em cinco arquivos CSV (<code>clientes.csv</code>,
+            <code>contratos.csv</code>, <code>servicos.csv</code>, <code>faturas.csv</code> e
+            <code>itens_fatura.csv</code>), gravados a cada alteração. Na primeira execução o sistema copia a base
+            fictícia de <code>dados-exemplo/</code>.</p>
+        <p>Código-fonte: <a href="https://github.com/rochamaatheus/pauta">github.com/rochamaatheus/pauta</a></p>
+    </section>
+
+</main>
+
+<footer>
+    Trabalho final de Programação Orientada a Objetos I, Univille, 2026-2.
+    Equipe: Matheus Silveira Rocha e Felipe Ortiz.
+</footer>
+
+</body>
+</html>
