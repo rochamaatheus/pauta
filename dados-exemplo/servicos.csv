@@ -1,0 +1,6 @@
+contrato_id;tipo;descricao;inicio_cobranca;parametro1;parametro2;parametro3
+1;SOCIAL_MEDIA;Instagram da padaria;2026-09;12;80;
+1;TRAFEGO_PAGO;Anúncios no Instagram;2026-09;3000;15;500
+2;SITE;Site da clínica;2026-10;4500.00;3;
+2;TRAFEGO_PAGO;Google Ads;2026-10;1500;12;300
+3;SOCIAL_MEDIA;Portfólio no Instagram;2026-09;8;60;

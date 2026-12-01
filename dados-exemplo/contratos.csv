@@ -1,0 +1,4 @@
+id;cliente_id;inicio;fim;dia_vencimento;status
+1;1;2026-09-01;;10;ATIVO
+2;2;2026-09-15;;5;ATIVO
+3;3;2026-09-01;2026-10-31;20;ENCERRADO
