@@ -89,8 +89,13 @@ public class ContratoRepositorio extends RepositorioCsv<Contrato> {
             numeroDaLinha++;
             try {
                 int contratoId = Integer.parseInt(campos.get(0));
-                servicosPorContrato.computeIfAbsent(contratoId, chave -> new ArrayList<>())
-                        .add(servicoDeCampos(campos));
+                Servico servico = servicoDeCampos(campos);
+                List<Servico> doContrato = servicosPorContrato.get(contratoId);
+                if (doContrato == null) {
+                    doContrato = new ArrayList<>();
+                    servicosPorContrato.put(contratoId, doContrato);
+                }
+                doContrato.add(servico);
             } catch (RuntimeException e) {
                 houveErro = true;
                 avisar(arquivoServicos.getCaminho().getFileName() + ", linha " + numeroDaLinha
@@ -103,27 +108,27 @@ public class ContratoRepositorio extends RepositorioCsv<Contrato> {
     }
 
     private List<String> servicoParaCampos(int contratoId, Servico servico) {
-        String parametro1;
+        String parametro1 = "";
         String parametro2 = "";
         String parametro3 = "";
+        // cada tipo guarda os seus próprios dados, por isso o cast depois de olhar o tipo
         switch (servico.getTipo()) {
-            case TRAFEGO_PAGO -> {
+            case TRAFEGO_PAGO:
                 TrafegoPago trafego = (TrafegoPago) servico;
                 parametro1 = trafego.getVerbaMensal().toPlainString();
                 parametro2 = trafego.getPercentual().toPlainString();
                 parametro3 = trafego.getTaxaMinima().toPlainString();
-            }
-            case SOCIAL_MEDIA -> {
+                break;
+            case SOCIAL_MEDIA:
                 SocialMedia social = (SocialMedia) servico;
                 parametro1 = String.valueOf(social.getPostsPorMes());
                 parametro2 = social.getValorPorPost().toPlainString();
-            }
-            case SITE -> {
+                break;
+            case SITE:
                 Site site = (Site) servico;
                 parametro1 = site.getValorTotal().toPlainString();
                 parametro2 = String.valueOf(site.getParcelas());
-            }
-            default -> throw new IllegalStateException("Tipo de serviço desconhecido: " + servico.getTipo());
+                break;
         }
         return List.of(String.valueOf(contratoId), servico.getTipo().name(), servico.getDescricao(),
                 servico.getInicioCobranca().toString(), parametro1, parametro2, parametro3);
@@ -133,14 +138,17 @@ public class ContratoRepositorio extends RepositorioCsv<Contrato> {
         TipoServico tipo = TipoServico.valueOf(campos.get(1));
         String descricao = campos.get(2);
         YearMonth inicio = YearMonth.parse(campos.get(3));
-        return switch (tipo) {
-            case TRAFEGO_PAGO -> new TrafegoPago(descricao, inicio, new BigDecimal(campos.get(4)),
+        // o tipo gravado no arquivo diz qual subclasse criar
+        if (tipo == TipoServico.TRAFEGO_PAGO) {
+            return new TrafegoPago(descricao, inicio, new BigDecimal(campos.get(4)),
                     new BigDecimal(campos.get(5)), new BigDecimal(campos.get(6)));
-            case SOCIAL_MEDIA -> new SocialMedia(descricao, inicio, Integer.parseInt(campos.get(4)),
+        }
+        if (tipo == TipoServico.SOCIAL_MEDIA) {
+            return new SocialMedia(descricao, inicio, Integer.parseInt(campos.get(4)),
                     new BigDecimal(campos.get(5)));
-            case SITE -> new Site(descricao, inicio, new BigDecimal(campos.get(4)),
-                    Integer.parseInt(campos.get(5)));
-        };
+        }
+        return new Site(descricao, inicio, new BigDecimal(campos.get(4)),
+                Integer.parseInt(campos.get(5)));
     }
 
     private static String textoOuVazio(LocalDate data) {
