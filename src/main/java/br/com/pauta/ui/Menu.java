@@ -4,6 +4,7 @@ import br.com.pauta.exception.ArmazenamentoException;
 import br.com.pauta.exception.RegraDeNegocioException;
 import br.com.pauta.model.Cliente;
 import br.com.pauta.model.Contrato;
+import br.com.pauta.model.Dinheiro;
 import br.com.pauta.model.Fatura;
 import br.com.pauta.model.Inadimplencia;
 import br.com.pauta.model.ItemFatura;
@@ -16,6 +17,7 @@ import br.com.pauta.service.ClienteService;
 import br.com.pauta.service.ContratoService;
 import br.com.pauta.service.FaturamentoService;
 import br.com.pauta.service.RelatorioService;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
@@ -256,12 +258,18 @@ public class Menu {
                 + "   Fim: " + Entrada.formatar(c.getFim())
                 + "   Vence todo dia " + c.getDiaVencimento()
                 + "   Situação: " + c.getStatus());
-        System.out.println("Serviços (valor em " + Entrada.formatar(mes) + "):");
+        boolean vigente = c.vigenteEm(mes);
+        if (vigente) {
+            System.out.println("Serviços (valor em " + Entrada.formatar(mes) + "):");
+        } else {
+            System.out.println("Serviços (contrato fora da vigência em " + Entrada.formatar(mes) + ", não cobra nada):");
+        }
         List<Servico> servicos = c.getServicos();
         for (int i = 0; i < servicos.size(); i++) {
             Servico s = servicos.get(i);
+            BigDecimal valor = vigente ? s.calcularValor(mes) : Dinheiro.ZERO;
             System.out.printf("  %d) %-45s desde %s  %s%n", i + 1, s, Entrada.formatar(s.getInicioCobranca()),
-                    Entrada.formatar(s.calcularValor(mes)));
+                    Entrada.formatar(valor));
         }
         System.out.println("  Total do mês: " + Entrada.formatar(c.calcularValor(mes)));
     }
