@@ -118,15 +118,47 @@ class ClienteRepositorio
 class ContratoRepositorio
 class FaturaRepositorio
 
-class ClienteService
-class ContratoService
+class ClienteService {
+  + cadastrar(nome : String, documento : String, email : String, telefone : String) : Cliente
+  + listar() : List<Cliente>
+  + buscarPorNome(trecho : String) : List<Cliente>
+  + buscarPorDocumento(documento : String) : Cliente
+  + buscar(id : int) : Cliente
+  + alterar(id : int, nome : String, email : String, telefone : String) : Cliente
+  + remover(id : int) : void
+}
+class ContratoService {
+  + criar(clienteId : int, inicio : LocalDate, diaVencimento : int, primeiroServico : Servico) : Contrato
+  + listar() : List<Contrato>
+  + buscar(id : int) : Contrato
+  + adicionarServico(contratoId : int, servico : Servico) : Contrato
+  + removerServico(contratoId : int, indice : int) : Contrato
+  + encerrar(contratoId : int, data : LocalDate) : Contrato
+}
 class FaturamentoService {
   + gerarFaturas(competencia : YearMonth) : List<Fatura>
   + registrarPagamento(faturaId : int, data : LocalDate) : Fatura
+  + buscar(id : int) : Fatura
+  + listar(clienteId : int, competencia : YearMonth, situacao : SituacaoFatura, hoje : LocalDate) : List<Fatura>
 }
 class RelatorioService {
   + inadimplencia(data : LocalDate) : List<Inadimplencia>
-  + receita(competencia : YearMonth) : BigDecimal
+  + faturado(competencia : YearMonth) : BigDecimal
+  + recebido(competencia : YearMonth) : BigDecimal
+}
+
+class Menu {
+  + iniciar() : void
+}
+class Entrada {
+  + texto(pergunta : String) : String
+  + inteiro(pergunta : String) : int
+  + dinheiro(pergunta : String) : BigDecimal
+  + data(pergunta : String) : LocalDate
+  + mes(pergunta : String) : YearMonth
+}
+class Main {
+  + {static} main(args : String[]) : void
 }
 
 Entidade <|-- Cliente
@@ -162,4 +194,11 @@ FaturamentoService --> ContratoRepositorio
 FaturamentoService --> FaturaRepositorio
 RelatorioService --> FaturaRepositorio
 RelatorioService ..> Inadimplencia
+
+Menu --> ClienteService
+Menu --> ContratoService
+Menu --> FaturamentoService
+Menu --> RelatorioService
+Menu *-- Entrada
+Main ..> Menu
 @enduml
